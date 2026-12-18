@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Local Pulse">
+  <meta name="description" content="Your local information dashboard.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Local Pulse</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><div class="brand-name">LOCAL <b>PULSE</b></div><div class="brand-sub">YOUR COMMUNITY, IN THE KNOW</div></div>
+      </div>
+      <button class="icon-button" id="refreshBtn" aria-label="Refresh"><span id="refreshGlyph">↻</span></button>
+    </header>
+
+    <main>
+      <section class="location-card">
+        <div class="eyebrow">YOUR LOCAL AREA</div>
+        <div class="location-row">
+          <div><h1 id="locationName">Choose your location</h1><p id="locationMeta">Set a city or share your location</p></div>
+          <button class="gps-button" id="gpsBtn">◎ Locate me</button>
+        </div>
+        <form id="locationForm" class="location-form">
+          <input id="locationInput" type="text" placeholder="City, state or ZIP code" autocomplete="off" aria-label="City, state or ZIP code">
+          <button type="submit">Set</button>
+        </form>
+        <div class="radius-row"><label for="radius">Search radius</label><strong><span id="radiusValue">25</span> miles</strong></div>
+        <input id="radius" class="range" type="range" min="1" max="200" step="1" value="25">
+        <div class="range-labels"><span>1 mi</span><span>200 mi</span></div>
+      </section>
+
+      <section class="weather-card" id="weatherCard">
+        <div class="weather-top"><div><div class="eyebrow">LOCAL WEATHER</div><div class="weather-place" id="weatherPlace">Waiting for location</div></div><div class="weather-icon" id="weatherIcon">☁</div></div>
+        <div class="weather-main"><div class="temperature" id="temperature">--°</div><div><div class="weather-condition" id="weatherCondition">Weather appears here</div><div class="weather-detail" id="weatherDetail">Official National Weather Service data</div></div></div>
+        <div class="weather-foot" id="weatherUpdated">Live forecast loads after you set a location.</div>
+      </section>
+
+      <section class="section-head">
+        <div><div class="eyebrow">THE LATEST</div><h2>Community feed</h2></div>
+        <span class="live-pill"><i></i> LIVE SOURCES</span>
+      </section>
+
+      <nav class="filters" aria-label="Feed categories">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="alerts">Alerts</button>
+        <button class="filter" data-filter="news">News</button>
+        <button class="filter" data-filter="government">Government</button>
+        <button class="filter" data-filter="traffic">Traffic</button>
+        <button class="filter" data-filter="public">Public info</button>
+      </nav>
+
+      <div id="statusBanner" class="status-banner">Choose a location to load information for your area.</div>
+      <div id="feed" class="feed">
+        <article class="feed-card welcome-card">
+          <div class="card-icon">⌖</div><div><div class="card-kicker">GET STARTED</div><h3>Your area, all in one place.</h3><p>Set your location or use Locate me. Local Pulse will load official weather and active weather alerts. Additional local news, government, traffic and public-information sources can be connected as the project grows.</p></div>
+        </article>
+      </div>
+
+      <section class="sources-note">
+        <div class="eyebrow">SOURCE TRANSPARENCY</div>
+        <p>Weather and weather alerts come from the U.S. National Weather Service. Other categories are shown as planned integrations until verified local sources are connected.</p>
+      </section>
+    </main>
+    <footer><span>LOCAL PULSE</span><span>Built for your community</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
